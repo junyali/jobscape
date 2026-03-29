@@ -1,15 +1,18 @@
 package io.github.junyali.jobscape.entity.raid;
 
+import io.github.junyali.jobscape.entity.JobScapeEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Random;
 
 public class JobFairRaid {
@@ -17,8 +20,15 @@ public class JobFairRaid {
 	private static final int SPAWN_RADIUS = 128;
 	private static final double PLAYER_TRACK_RADIUS = 192.0;
 
-	private static final int[][] WAVE_TABLE = {
-
+	@SuppressWarnings("unchecked")
+	private static final Map<EntityType<?>, int[]>[] WAVE_TABLE = new Map[] {
+		Map.of(
+				JobScapeEntities.RECRUITER.get(), new int[]{1, 2}
+		),
+		Map.of(
+				JobScapeEntities.RECRUITER.get(), new int[]{2, 4},
+				JobScapeEntities.JOB_APPLICATION.get(), new int[]{1, 1}
+		)
 	};
 
 	private final ServerLevel level;
