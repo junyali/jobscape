@@ -1,14 +1,22 @@
 package io.github.junyali.jobscape.entity;
 
 import io.github.junyali.jobscape.JobScape;
+import io.github.junyali.jobscape.entity.custom.JobApplicationEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
+
+import java.util.function.Supplier;
 
 public class JobScapeEntities {
 	public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
 			DeferredRegister.create(BuiltInRegistries.ENTITY_TYPE, JobScape.MODID);
+
+	public static final Supplier<EntityType<JobApplicationEntity>> JOB_APPLICATION =
+			ENTITY_TYPES.register("job_application", () -> EntityType.Builder.of(JobApplicationEntity::new, MobCategory.MONSTER)
+					.sized(0.6f, 1.95f).build("job_application"));
 
 	public static void register(IEventBus eventBus) {
 		ENTITY_TYPES.register(eventBus);
