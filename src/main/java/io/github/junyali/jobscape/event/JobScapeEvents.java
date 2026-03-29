@@ -3,6 +3,9 @@ package io.github.junyali.jobscape.event;
 import io.github.junyali.jobscape.JobScape;
 import io.github.junyali.jobscape.effect.JobScapeEffects;
 import io.github.junyali.jobscape.entity.custom.RecruiterEntity;
+import io.github.junyali.jobscape.entity.raid.JobFairRaid;
+import io.github.junyali.jobscape.entity.raid.JobScapeRaids;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
@@ -12,6 +15,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
 @EventBusSubscriber(modid = JobScape.MODID)
 public class JobScapeEvents {
@@ -95,6 +99,7 @@ public class JobScapeEvents {
 		if (isRecruitmentEffectExiredOnPlayer(event)) {
 			Player player = (Player) event.getEntity();
 			// start raid
+			startJobFairRaid(player, event.getEffectInstance());
 		}
 	}
 
@@ -104,5 +109,18 @@ public class JobScapeEvents {
 
 		MobEffectInstance effectInstance = event.getEffectInstance();
 		return effectInstance != null && effectInstance.getEffect().equals(JobScapeEffects.RECRUITMENT_EFFECT);
+	}
+
+	private static void startJobFairRaid(Player player, MobEffectInstance effectInstance) {
+		ServerLevel serverLevel = (ServerLevel) player.level();
+		BlockPos pos = player.blockPosition();
+		if (JobScapeRaids.isRaidActiveNear(serverLevel, pos)) return;
+		int amplifier = effectInstance.getAmplifier();
+		JobFairRaid.start(serverLevel, pos, amplifier);
+	}
+
+	@SubscribeEvent
+	public static void onServerTick(ServerTickEvent.Post event) {
+		JobScapeRaids.tick();
 	}
 }
