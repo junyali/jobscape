@@ -27,6 +27,7 @@ public class JobScape {
 		if (event.getTabKey() == CreativeModeTabs.SPAWN_EGGS) {
 			event.accept(JobScapeItems.JOB_APPLICATION_SPAWN_EGG);
 			event.accept(JobScapeItems.JOBLET_SPAWN_EGG);
+			event.accept(JobScapeItems.RECRUITER_SPAWN_EGG);
 		}
 	}
 }

@@ -26,6 +26,14 @@ public class JobScapeItems {
 					properties
 			));
 
+	public static final DeferredItem<DeferredSpawnEggItem> RECRUITER_SPAWN_EGG = ITEMS.registerItem("recruiter_spawn_egg",
+			properties -> new DeferredSpawnEggItem(
+					JobScapeEntities.RECRUITER,
+					0x303030,
+					0x394666,
+					properties
+			));
+
 	public static void register(IEventBus eventBus) {
 		ITEMS.register(eventBus);
 	}
