@@ -3,11 +3,15 @@ package io.github.junyali.jobscape.event;
 import io.github.junyali.jobscape.JobScape;
 import io.github.junyali.jobscape.effect.JobScapeEffects;
 import io.github.junyali.jobscape.entity.custom.RecruiterEntity;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(modid = JobScape.MODID)
 public class JobScapeEvents {
@@ -37,5 +41,48 @@ public class JobScapeEvents {
 				true
 		);
 		player.addEffect(unemployment);
+	}
+
+	@SubscribeEvent
+	public static void onPlayerTick(PlayerTickEvent.Post event) {
+		Player player = event.getEntity();
+
+		if (player.level().isClientSide()) return;
+		if (player.tickCount % 20 != 0) return;
+		if (!player.hasEffect(JobScapeEffects.UNEMPLOYMENT_EFFECT)) return;
+
+		ServerLevel serverLevel = (ServerLevel) player.level();
+
+		if (!isInVillage(serverLevel, player)) return;
+		int amplifier = player.getEffect(JobScapeEffects.UNEMPLOYMENT_EFFECT).getAmplifier();
+		player.removeEffect(JobScapeEffects.UNEMPLOYMENT_EFFECT);
+		player.addEffect(new MobEffectInstance(
+				JobScapeEffects.RECRUITMENT_EFFECT,
+				600,
+				amplifier,
+				false,
+				true,
+				true
+		));
+	}
+
+	private static boolean isInVillage(ServerLevel level, Player player) {
+		PoiManager poiManager = level.getPoiManager();
+		return poiManager.getInRange(
+				poi -> true,
+				player.blockPosition(),
+				64,
+				PoiManager.Occupancy.IS_OCCUPIED
+		).findAny().isPresent();
+	}
+
+	@SubscribeEvent
+	public static void onEffectExpired(MobEffectEvent.Expired event) {
+		if (!(event.getEntity() instanceof Player player)) return;
+		if (player.level().isClientSide()) return;
+		assert event.getEffectInstance() != null;
+		if (!event.getEffectInstance().is(JobScapeEffects.RECRUITMENT_EFFECT)) return;
+		int amplifier = event.getEffectInstance().getAmplifier();
+		ServerLevel serverLevel = (ServerLevel) player.level();
 	}
 }
