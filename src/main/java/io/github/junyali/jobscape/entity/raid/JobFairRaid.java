@@ -9,11 +9,11 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobSpawnType;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 
 public class JobFairRaid {
 	private static final int PREP_TICKS = 200;
@@ -36,7 +36,6 @@ public class JobFairRaid {
 	private final int totalWaves;
 	private final ServerBossEvent bossBar;
 	private final List<Mob> activeRaiders = new ArrayList<>();
-	private final Random random = new Random();
 
 	private RaidPhase phase = RaidPhase.PREPARING;
 	private int currentWave = 0;
@@ -54,7 +53,7 @@ public class JobFairRaid {
 	public JobFairRaid(ServerLevel level, BlockPos centre, int amplifier) {
 		this.level = level;
 		this.centre = centre;
-		this.totalWaves = Math.min(4 + amplifier, 4);
+		this.totalWaves = Math.min(4 + amplifier, WAVE_TABLE.length);
 		this.bossBar = new ServerBossEvent(
 				Component.literal("Job Fair"),
 				BossEvent.BossBarColor.PURPLE,
@@ -119,6 +118,37 @@ public class JobFairRaid {
 		// do mob spawning logic here
 	}
 
+	private void spawnMobs(EntityType<? extends Mob> type, int count) {
+		for (int i = 0; i < count; i++) {
+			BlockPos spawnPos = centre.offset(
+					level.getRandom().nextInt(SPAWN_RADIUS * 2) - SPAWN_RADIUS,
+					0,
+					level.getRandom().nextInt(SPAWN_RADIUS * 2) - SPAWN_RADIUS
+			);
+			spawnPos = findGround(spawnPos);
+
+			Mob mob = type.create(level);
+			if (mob == null) continue;
+
+			mob.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0f, 0f);
+			mob.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos),
+					MobSpawnType.EVENT, null);
+			level.addFreshEntity(mob);
+			activeRaiders.add(mob);
+		}
+	}
+
+	private BlockPos findGround(BlockPos pos) {
+		for (int dy = 0; dy < 10; dy++) {
+			BlockPos check = pos.below(dy);
+			if (!level.getBlockState(check).isAir()
+					&& level.getBlockState(check.above()).isAir()) {
+				return check.above();
+			}
+		}
+		return pos;
+	}
+
 	private void triggerVictory() {
 		phase = RaidPhase.VICTORY;
 		finished = true;
@@ -126,6 +156,7 @@ public class JobFairRaid {
 		bossBar.setName(Component.literal("Job Fair - Repelled!"));
 		bossBar.setProgress(1.0f);
 		bossBar.setColor(BossEvent.BossBarColor.GREEN);
+		bossBar.removeAllPlayers();
 		bossBar.setVisible(false);
 		JobScapeRaids.removeRaid(this);
 	}
