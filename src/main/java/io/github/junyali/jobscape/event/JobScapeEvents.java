@@ -13,17 +13,29 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 public class JobScapeEvents {
 	@SubscribeEvent
 	public static void onLivingDeath(LivingDeathEvent event) {
-		if (!(event.getSource().getEntity() instanceof Player player)) return;
-		if (!(event.getEntity() instanceof RecruiterEntity recruiter)) return;
-		if (!recruiter.isPatrolLeader()) return;
+		if (isPatrolLeaderRecruiterKilledByPlayer(event)) {
+			Player player = (Player) event.getSource().getEntity();
+			if (player != null) {
+				applyUnemploymentEffect(player);
+			}
+		}
+	}
 
-		player.addEffect(new MobEffectInstance(
+	private static boolean isPatrolLeaderRecruiterKilledByPlayer(LivingDeathEvent event) {
+		return event.getSource().getEntity() instanceof Player
+				&& event.getEntity() instanceof RecruiterEntity recruiter
+				&& recruiter.isPatrolLeader();
+	}
+
+	private static void applyUnemploymentEffect(Player player) {
+		MobEffectInstance unemployment = new MobEffectInstance(
 				JobScapeEffects.UNEMPLOYMENT_EFFECT,
 				120000,
 				0,
 				false,
 				true,
 				true
-		));
+		);
+		player.addEffect(unemployment);
 	}
 }
