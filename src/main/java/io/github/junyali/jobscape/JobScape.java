@@ -1,6 +1,7 @@
 package io.github.junyali.jobscape;
 
 import com.mojang.logging.LogUtils;
+import io.github.junyali.jobscape.effect.JobScapeEffects;
 import io.github.junyali.jobscape.entity.JobScapeEntities;
 import io.github.junyali.jobscape.item.JobScapeItems;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -18,6 +19,7 @@ public class JobScape {
 	public JobScape(IEventBus modEventBus, ModContainer modContainer) {
 		JobScapeItems.register(modEventBus);
 		JobScapeEntities.register(modEventBus);
+		JobScapeEffects.register(modEventBus);
 
 		modEventBus.addListener(JobScapeEntities::registerAttributes);
 		modEventBus.addListener(this::addCreative);
