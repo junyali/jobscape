@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "jobscape:item/joblet_spawn_egg"
+  }
+}
