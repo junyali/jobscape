@@ -45,16 +45,30 @@ public class JobScapeEvents {
 
 	@SubscribeEvent
 	public static void onPlayerTick(PlayerTickEvent.Post event) {
+		if (shouldConvertUnemploymentToRecruitment(event)) {
+			Player player = event.getEntity();
+			convertUnemploymentToRecruitment(player);
+		}
+	}
+
+	private static boolean shouldConvertUnemploymentToRecruitment(PlayerTickEvent.Post event) {
 		Player player = event.getEntity();
 
-		if (player.level().isClientSide()) return;
-		if (player.tickCount % 20 != 0) return;
-		if (!player.hasEffect(JobScapeEffects.UNEMPLOYMENT_EFFECT)) return;
+		if (player.level().isClientSide()) return false;
+		if (player.tickCount % 20 != 0) return false;
+
+		MobEffectInstance unemploymentEffect = player.getEffect(JobScapeEffects.UNEMPLOYMENT_EFFECT);
+		if (unemploymentEffect == null) return false;
 
 		ServerLevel serverLevel = (ServerLevel) player.level();
+		return isInVillage(serverLevel, player);
+	}
 
-		if (!isInVillage(serverLevel, player)) return;
-		int amplifier = player.getEffect(JobScapeEffects.UNEMPLOYMENT_EFFECT).getAmplifier();
+	private static void convertUnemploymentToRecruitment(Player player) {
+		MobEffectInstance unemploymentEffect = player.getEffect(JobScapeEffects.UNEMPLOYMENT_EFFECT);
+		assert unemploymentEffect != null;
+		int amplifier = unemploymentEffect.getAmplifier();
+
 		player.removeEffect(JobScapeEffects.UNEMPLOYMENT_EFFECT);
 		player.addEffect(new MobEffectInstance(
 				JobScapeEffects.RECRUITMENT_EFFECT,
@@ -78,11 +92,17 @@ public class JobScapeEvents {
 
 	@SubscribeEvent
 	public static void onEffectExpired(MobEffectEvent.Expired event) {
-		if (!(event.getEntity() instanceof Player player)) return;
-		if (player.level().isClientSide()) return;
-		assert event.getEffectInstance() != null;
-		if (!event.getEffectInstance().is(JobScapeEffects.RECRUITMENT_EFFECT)) return;
-		int amplifier = event.getEffectInstance().getAmplifier();
-		ServerLevel serverLevel = (ServerLevel) player.level();
+		if (isRecruitmentEffectExiredOnPlayer(event)) {
+			Player player = (Player) event.getEntity();
+			// start raid
+		}
+	}
+
+	private static boolean isRecruitmentEffectExiredOnPlayer(MobEffectEvent.Expired event) {
+		if (!(event.getEntity() instanceof Player)) return false;
+		if (event.getEntity().level().isClientSide()) return false;
+
+		MobEffectInstance effectInstance = event.getEffectInstance();
+		return effectInstance != null && effectInstance.getEffect().equals(JobScapeEffects.RECRUITMENT_EFFECT);
 	}
 }
