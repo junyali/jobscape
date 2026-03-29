@@ -1,10 +1,7 @@
 package io.github.junyali.jobscape;
 
 import io.github.junyali.jobscape.entity.JobScapeEntities;
-import io.github.junyali.jobscape.entity.client.JobApplicationEntityModel;
-import io.github.junyali.jobscape.entity.client.JobApplicationEntityRenderer;
-import io.github.junyali.jobscape.entity.client.JobletEntityModel;
-import io.github.junyali.jobscape.entity.client.JobletEntityRenderer;
+import io.github.junyali.jobscape.entity.client.*;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
@@ -36,6 +33,10 @@ public class JobScapeClient {
 		event.registerEntityRenderer(
 				JobScapeEntities.JOBLET.get(),
 				JobletEntityRenderer::new
+		);
+		event.registerEntityRenderer(
+				JobScapeEntities.RECRUITER.get(),
+				RecruiterEntityRenderer::new
 		);
 	}
 }
