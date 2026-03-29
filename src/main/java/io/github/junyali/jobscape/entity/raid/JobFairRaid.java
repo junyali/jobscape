@@ -2,6 +2,7 @@ package io.github.junyali.jobscape.entity.raid;
 
 import io.github.junyali.jobscape.entity.JobScapeEntities;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
@@ -10,6 +11,7 @@ import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.event.EventHooks;
 
@@ -152,7 +154,8 @@ public class JobFairRaid {
 			int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
 
 			BlockPos pos = new BlockPos(x, y, z);
-			if (level.getBlockState(pos.below()).isSolid() && level.getBlockState(pos).isAir()) {
+			BlockState below = level.getBlockState(pos.below());
+			if (below.isFaceSturdy(level, pos.below(), Direction.UP) && level.getBlockState(pos).isAir()) {
 				return pos;
 			}
 		}
