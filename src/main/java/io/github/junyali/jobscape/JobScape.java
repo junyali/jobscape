@@ -2,7 +2,7 @@ package io.github.junyali.jobscape;
 
 import com.mojang.logging.LogUtils;
 import io.github.junyali.jobscape.entity.JobScapeEntities;
-import io.github.junyali.jobscape.entity.client.JobApplicationRenderer;
+import io.github.junyali.jobscape.entity.client.JobApplicationEntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -28,7 +28,7 @@ public class JobScape {
 	public static class ClientModEvents {
 		@SubscribeEvent
 		public static void onClientSetup(FMLClientSetupEvent event) {
-			EntityRenderers.register(JobScapeEntities.JOB_APPLICATION.get(), JobApplicationRenderer::new);
+			EntityRenderers.register(JobScapeEntities.JOB_APPLICATION.get(), JobApplicationEntityRenderer::new);
 		}
 	}
 }

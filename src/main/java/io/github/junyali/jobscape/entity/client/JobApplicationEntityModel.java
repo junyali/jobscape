@@ -12,7 +12,7 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.ResourceLocation;
 import org.jetbrains.annotations.NotNull;
 
-public class JobApplicationModel extends EntityModel<JobApplicationEntity> {
+public class JobApplicationEntityModel extends EntityModel<JobApplicationEntity> {
 	public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
 			ResourceLocation.fromNamespaceAndPath(JobScape.MODID, "job_application"), "main"
 	);
