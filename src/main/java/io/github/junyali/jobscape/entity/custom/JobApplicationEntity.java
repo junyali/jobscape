@@ -25,17 +25,17 @@ public class JobApplicationEntity extends Monster {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
-				.add(Attributes.MAX_HEALTH, 50.0)
-				.add(Attributes.MOVEMENT_SPEED, 1.0)
+				.add(Attributes.MAX_HEALTH, 64.0)
+				.add(Attributes.MOVEMENT_SPEED, 0.25)
 				.add(Attributes.ATTACK_DAMAGE, 9999999.0)
 				.add(Attributes.FOLLOW_RANGE, 64.0);
 	}
 
 	@Override
 	protected void registerGoals() {
-		this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.0, false));
-		this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 1.0));
-		this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 8.0f));
+		this.goalSelector.addGoal(1, new MeleeAttackGoal(this, 1.2, false));
+		this.goalSelector.addGoal(2, new WaterAvoidingRandomStrollGoal(this, 0.8));
+		this.goalSelector.addGoal(3, new LookAtPlayerGoal(this, Player.class, 16.0f));
 		this.goalSelector.addGoal(4, new RandomLookAroundGoal(this));
 
 		this.targetSelector.addGoal(1, new HurtByTargetGoal(this));

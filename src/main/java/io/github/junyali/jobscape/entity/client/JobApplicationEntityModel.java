@@ -29,7 +29,7 @@ public class JobApplicationEntityModel extends EntityModel<JobApplicationEntity>
 
 		PartDefinition main = root.addOrReplaceChild("main",
 				CubeListBuilder.create(),
-				PartPose.offset(0.0F, 0.0F, 0.0F));
+				PartPose.offset(0.0F, 24.0F, 0.0F));
 
 		main.addOrReplaceChild("cube_r1",
 				CubeListBuilder.create()
