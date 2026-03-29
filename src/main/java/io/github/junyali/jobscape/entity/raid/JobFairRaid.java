@@ -10,6 +10,7 @@ import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.neoforged.neoforge.event.EventHooks;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -131,8 +132,7 @@ public class JobFairRaid {
 			if (mob == null) continue;
 
 			mob.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0f, 0f);
-			mob.finalizeSpawn(level, level.getCurrentDifficultyAt(spawnPos),
-					MobSpawnType.EVENT, null);
+			EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.EVENT, null);
 			level.addFreshEntity(mob);
 			activeRaiders.add(mob);
 		}
