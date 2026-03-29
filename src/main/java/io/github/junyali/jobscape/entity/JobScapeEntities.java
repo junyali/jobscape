@@ -2,6 +2,7 @@ package io.github.junyali.jobscape.entity;
 
 import io.github.junyali.jobscape.JobScape;
 import io.github.junyali.jobscape.entity.custom.JobApplicationEntity;
+import io.github.junyali.jobscape.entity.custom.JobletEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -19,11 +20,16 @@ public class JobScapeEntities {
 			ENTITY_TYPES.register("job_application", () -> EntityType.Builder.of(JobApplicationEntity::new, MobCategory.MONSTER)
 					.sized(0.6f, 1.95f).build("job_application"));
 
+	public static final Supplier<EntityType<JobletEntity>> JOBLET =
+			ENTITY_TYPES.register("joblet", () -> EntityType.Builder.of(JobletEntity::new, MobCategory.MONSTER)
+					.sized(0.3f, 0.975f).build("joblet"));
+
 	public static void register(IEventBus eventBus) {
 		ENTITY_TYPES.register(eventBus);
 	}
 
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
 		event.put(JOB_APPLICATION.get(), JobApplicationEntity.createAttributes().build());
+		event.put(JOBLET.get(), JobletEntity.createAttributes().build());
 	}
 }
