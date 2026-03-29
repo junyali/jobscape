@@ -10,6 +10,7 @@ import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.event.EventHooks;
 
 import java.util.ArrayList;
@@ -116,37 +117,46 @@ public class JobFairRaid {
 	}
 
 	private void spawnWave(int waveIndex) {
-		// do mob spawning logic here
-	}
+		if (waveIndex >= WAVE_TABLE.length) return;
 
-	private void spawnMobs(EntityType<? extends Mob> type, int count) {
-		for (int i = 0; i < count; i++) {
-			BlockPos spawnPos = centre.offset(
-					level.getRandom().nextInt(SPAWN_RADIUS * 2) - SPAWN_RADIUS,
-					0,
-					level.getRandom().nextInt(SPAWN_RADIUS * 2) - SPAWN_RADIUS
-			);
-			spawnPos = findGround(spawnPos);
+		Map<EntityType<?>, int[]> waveData = WAVE_TABLE[waveIndex];
+		totalRaidersThisWave = 0;
 
-			Mob mob = type.create(level);
-			if (mob == null) continue;
+		for (Map.Entry<EntityType<?>, int[]> entry : waveData.entrySet()) {
+			EntityType<?> entityType = entry.getKey();
+			int[] minMax = entry.getValue();
+			int min = minMax[0];
+			int max = minMax[1];
+			int count = min + level.getRandom().nextInt(max - min + 1);
 
-			mob.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0f, 0f);
-			EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.EVENT, null);
-			level.addFreshEntity(mob);
-			activeRaiders.add(mob);
-		}
-	}
+			for (int i = 0; i < count; i++) {
+				BlockPos spawnPos = findSpawnPosition();
+				if (spawnPos == null) continue;
 
-	private BlockPos findGround(BlockPos pos) {
-		for (int dy = 0; dy < 10; dy++) {
-			BlockPos check = pos.below(dy);
-			if (!level.getBlockState(check).isAir()
-					&& level.getBlockState(check.above()).isAir()) {
-				return check.above();
+				var entity = entityType.create(level);
+				if (entity instanceof Mob mob) {
+					mob.moveTo(spawnPos.getX() + 0.5, spawnPos.getY(), spawnPos.getZ() + 0.5, 0f, 0f);
+					EventHooks.finalizeMobSpawn(mob, level, level.getCurrentDifficultyAt(spawnPos), MobSpawnType.EVENT, null);
+					level.addFreshEntity(mob);
+					activeRaiders.add(mob);
+					totalRaidersThisWave++;
+				}
 			}
 		}
-		return pos;
+	}
+
+	private BlockPos findSpawnPosition() {
+		for (int attempts = 0; attempts < 20; attempts++) {
+			int x = centre.getX() + level.getRandom().nextIntBetweenInclusive(-SPAWN_RADIUS, SPAWN_RADIUS);
+			int z = centre.getZ() + level.getRandom().nextIntBetweenInclusive(-SPAWN_RADIUS, SPAWN_RADIUS);
+			int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+
+			BlockPos pos = new BlockPos(x, y, z);
+			if (level.getBlockState(pos.below()).isSolid() && level.getBlockState(pos).isAir()) {
+				return pos;
+			}
+		}
+		return null;
 	}
 
 	private void triggerVictory() {
