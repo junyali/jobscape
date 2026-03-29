@@ -1,6 +1,7 @@
 package io.github.junyali.jobscape.effect;
 
 import io.github.junyali.jobscape.JobScape;
+import io.github.junyali.jobscape.effect.custom.RecruitmentEffect;
 import io.github.junyali.jobscape.effect.custom.UnemploymentEffect;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -17,6 +18,13 @@ public class JobScapeEffects {
 			() -> new UnemploymentEffect(
 					MobEffectCategory.HARMFUL,
 					0xC0C0C0
+			)
+	);
+
+	public static final Holder<MobEffect> RECRUITMENT_EFFECT = MOB_EFFECTS.register("recruitment",
+			() -> new RecruitmentEffect(
+					MobEffectCategory.HARMFUL,
+					0xD0D0D0
 			)
 	);
 
