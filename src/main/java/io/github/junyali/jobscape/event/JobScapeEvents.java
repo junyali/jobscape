@@ -96,14 +96,14 @@ public class JobScapeEvents {
 
 	@SubscribeEvent
 	public static void onEffectExpired(MobEffectEvent.Expired event) {
-		if (isRecruitmentEffectExiredOnPlayer(event)) {
+		if (isRecruitmentEffectExpiredOnPlayer(event)) {
 			Player player = (Player) event.getEntity();
 			// start raid
 			startJobFairRaid(player, event.getEffectInstance());
 		}
 	}
 
-	private static boolean isRecruitmentEffectExiredOnPlayer(MobEffectEvent.Expired event) {
+	private static boolean isRecruitmentEffectExpiredOnPlayer(MobEffectEvent.Expired event) {
 		if (!(event.getEntity() instanceof Player)) return false;
 		if (event.getEntity().level().isClientSide()) return false;
 
