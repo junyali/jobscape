@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.Mob;
 
@@ -12,6 +13,14 @@ import java.util.List;
 import java.util.Random;
 
 public class JobFairRaid {
+	private static final int PREP_TICKS = 200;
+	private static final int SPAWN_RADIUS = 128;
+	private static final double PLAYER_TRACK_RADIUS = 192.0;
+
+	private static final int[][] WAVE_TABLE = {
+
+	};
+
 	private final ServerLevel level;
 	private final BlockPos centre;
 	private final int totalWaves;
@@ -19,7 +28,18 @@ public class JobFairRaid {
 	private final List<Mob> activeRaiders = new ArrayList<>();
 	private final Random random = new Random();
 
+	private RaidPhase phase = RaidPhase.PREPARING;
+	private int currentWave = 0;
+	private int prepTicksElapsed = 0;
+	private int totalRaidersThisWave = 0;
 	private boolean finished = false;
+
+	public enum RaidPhase {
+		PREPARING,
+		ACTIVE,
+		VICTORY,
+		DEFEAT
+	}
 
 	public JobFairRaid(ServerLevel level, BlockPos centre, int amplifier) {
 		this.level = level;
@@ -41,9 +61,83 @@ public class JobFairRaid {
 	}
 
 	public void tick() {
+		if (finished) return;
 
+		switch (phase) {
+			case PREPARING  -> tickPreparing();
+			case ACTIVE     -> tickActive();
+			default         -> {}
+		}
+	}
+
+	private void tickPreparing() {
+		prepTicksElapsed++;
+		float progress = (float) prepTicksElapsed / PREP_TICKS;
+		bossBar.setProgress(Math.min(progress, 1.0f));
+		bossBar.setName(Component.literal(
+				"Job Fair - Wave " + (currentWave + 1) + " incoming..."
+		));
+		if (prepTicksElapsed >= PREP_TICKS) {
+			prepTicksElapsed = 0;
+			spawnWave(currentWave);
+			phase = RaidPhase.ACTIVE;
+		}
+	}
+
+	private void tickActive() {
+		activeRaiders.removeIf(mob -> !mob.isAlive());
+		int remaining = activeRaiders.size();
+		float progress = totalRaidersThisWave > 0
+				? (float) remaining / totalRaidersThisWave
+				: 0.0f;
+		bossBar.setProgress(Math.max(progress, 0.0f));
+		bossBar.setName(Component.literal(
+				"Job Fair - Wave " + (currentWave + 1) + " (" + remaining + " remaining)"
+		));
+		if (remaining == 0) {
+			currentWave++;
+			if (currentWave >= totalWaves) {
+				triggerVictory();
+			} else {
+				phase = RaidPhase.PREPARING;
+				bossBar.setProgress(0.0f);
+			}
+		}
+	}
+
+	private void spawnWave(int waveIndex) {
+		// do mob spawning logic here
+	}
+
+	private void triggerVictory() {
+		phase = RaidPhase.VICTORY;
+		finished = true;
+
+		bossBar.setName(Component.literal("Job Fair - Repelled!"));
+		bossBar.setProgress(1.0f);
+		bossBar.setColor(BossEvent.BossBarColor.GREEN);
+		bossBar.setVisible(false);
+		JobScapeRaids.removeRaid(this);
+	}
+
+	private void updatePlayerTracking() {
+		List<ServerPlayer> nearbyPlayers = level.getPlayers(
+				p -> p.distanceToSqr(centre.getX(), centre.getY(), centre.getZ())
+					<= PLAYER_TRACK_RADIUS * PLAYER_TRACK_RADIUS
+		);
+
+		for (ServerPlayer player : nearbyPlayers) {
+			bossBar.addPlayer(player);
+		}
+
+		for (ServerPlayer player : new ArrayList<>(bossBar.getPlayers())) {
+			if (!nearbyPlayers.contains(player)) {
+				bossBar.removePlayer(player);
+			}
+		}
 	}
 
 	public boolean isFinished() { return finished; }
 	public BlockPos getCentre() { return centre; }
+	public RaidPhase getPhase() { return phase; }
 }
