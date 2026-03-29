@@ -14,5 +14,7 @@ public class JobScape {
 
 	public JobScape(IEventBus modEventBus, ModContainer modContainer) {
 		JobScapeEntities.register(modEventBus);
+
+		modEventBus.addListener(JobScapeEntities::registerAttributes);
 	}
 }

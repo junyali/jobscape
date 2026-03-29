@@ -6,6 +6,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 import java.util.function.Supplier;
@@ -20,5 +21,9 @@ public class JobScapeEntities {
 
 	public static void register(IEventBus eventBus) {
 		ENTITY_TYPES.register(eventBus);
+	}
+
+	public static void registerAttributes(EntityAttributeCreationEvent event) {
+		event.put(JOB_APPLICATION.get(), JobApplicationEntity.createAttributes().build());
 	}
 }
