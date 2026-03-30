@@ -7,6 +7,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerBossEvent;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
@@ -14,6 +16,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.event.EventHooks;
+import org.apache.logging.log4j.core.jmx.Server;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -165,6 +168,8 @@ public class JobFairRaid {
 				}
 			}
 		}
+
+		playWaveSound();
 	}
 
 	private BlockPos findSpawnPosition() {
@@ -189,6 +194,7 @@ public class JobFairRaid {
 		bossBar.setName(Component.literal("Job Fair - Repelled!"));
 		bossBar.setProgress(1.0f);
 		bossBar.setColor(BossEvent.BossBarColor.GREEN);
+		playVictorySound();
 		bossBar.removeAllPlayers();
 		bossBar.setVisible(false);
 		JobScapeRaids.removeRaid(this);
@@ -208,6 +214,32 @@ public class JobFairRaid {
 			if (!nearbyPlayers.contains(player)) {
 				bossBar.removePlayer(player);
 			}
+		}
+	}
+
+	private void playWaveSound() {
+		for (ServerPlayer player : bossBar.getPlayers()) {
+			player.level().playSound(
+					null,
+					centre.getX(), centre.getY(), centre.getZ(),
+					SoundEvents.RAID_HORN,
+					SoundSource.NEUTRAL,
+					1.0f,
+					1.0f
+			);
+		}
+	}
+
+	private void playVictorySound() {
+		for (ServerPlayer player : bossBar.getPlayers()) {
+			player.level().playSound(
+					null,
+					player.getX(), player.getY(), player.getZ(),
+					SoundEvents.UI_TOAST_CHALLENGE_COMPLETE,
+					SoundSource.MASTER,
+					1.0f,
+					1.0f
+			);
 		}
 	}
 
