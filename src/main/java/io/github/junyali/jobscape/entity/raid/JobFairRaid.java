@@ -76,6 +76,8 @@ public class JobFairRaid {
 	public void tick() {
 		if (finished) return;
 
+		updatePlayerTracking();
+
 		switch (phase) {
 			case PREPARING  -> tickPreparing();
 			case ACTIVE     -> tickActive();

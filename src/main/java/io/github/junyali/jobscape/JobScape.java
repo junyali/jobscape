@@ -14,7 +14,7 @@ import org.slf4j.Logger;
 @Mod(JobScape.MODID)
 public class JobScape {
 	public static final String MODID = "jobscape";
-	private static final Logger LOGGER = LogUtils.getLogger();
+	public static final Logger LOGGER = LogUtils.getLogger();
 
 	public JobScape(IEventBus modEventBus, ModContainer modContainer) {
 		JobScapeItems.register(modEventBus);

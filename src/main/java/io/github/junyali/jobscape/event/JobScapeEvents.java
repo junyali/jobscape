@@ -108,7 +108,7 @@ public class JobScapeEvents {
 		if (event.getEntity().level().isClientSide()) return false;
 
 		MobEffectInstance effectInstance = event.getEffectInstance();
-		return effectInstance != null && effectInstance.getEffect().equals(JobScapeEffects.RECRUITMENT_EFFECT);
+		return effectInstance != null && effectInstance.getEffect().is(JobScapeEffects.RECRUITMENT_EFFECT);
 	}
 
 	private static void startJobFairRaid(Player player, MobEffectInstance effectInstance) {

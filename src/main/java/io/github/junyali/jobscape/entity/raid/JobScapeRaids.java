@@ -11,7 +11,7 @@ public class JobScapeRaids {
 
 	public static void tick() {
 		activeRaids.removeIf(JobFairRaid::isFinished);
-		for (JobFairRaid raid : activeRaids) {
+		for (JobFairRaid raid : new ArrayList<>(activeRaids)) {
 			raid.tick();
 		}
 	}
