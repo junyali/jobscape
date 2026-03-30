@@ -27,11 +27,28 @@ public class JobFairRaid {
 	@SuppressWarnings("unchecked")
 	private static final Map<EntityType<?>, int[]>[] WAVE_TABLE = new Map[] {
 		Map.of(
-				JobScapeEntities.RECRUITER.get(), new int[]{1, 2}
+				JobScapeEntities.RECRUITER.get(), new int[]{3, 4},
+				JobScapeEntities.JOB_APPLICATION.get(), new int[]{1, 1}
 		),
 		Map.of(
-				JobScapeEntities.RECRUITER.get(), new int[]{2, 4},
-				JobScapeEntities.JOB_APPLICATION.get(), new int[]{1, 1}
+				JobScapeEntities.RECRUITER.get(), new int[]{4, 5},
+				JobScapeEntities.JOB_APPLICATION.get(), new int[]{1, 2}
+		),
+		Map.of(
+				JobScapeEntities.RECRUITER.get(), new int[]{4, 6},
+				JobScapeEntities.JOB_APPLICATION.get(), new int[]{2, 3}
+		),
+		Map.of(
+				JobScapeEntities.RECRUITER.get(), new int[]{6, 9},
+				JobScapeEntities.JOB_APPLICATION.get(), new int[]{3, 4}
+		),
+		Map.of(
+				JobScapeEntities.RECRUITER.get(), new int[]{8, 10},
+				JobScapeEntities.JOB_APPLICATION.get(), new int[]{4, 5}
+		),
+		Map.of(
+				JobScapeEntities.RECRUITER.get(), new int[]{10, 12},
+				JobScapeEntities.JOB_APPLICATION.get(), new int[]{5, 6}
 		)
 	};
 
