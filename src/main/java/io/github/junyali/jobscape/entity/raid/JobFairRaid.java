@@ -16,7 +16,6 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.neoforged.neoforge.event.EventHooks;
-import org.apache.logging.log4j.core.jmx.Server;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -221,10 +220,10 @@ public class JobFairRaid {
 		for (ServerPlayer player : bossBar.getPlayers()) {
 			player.level().playSound(
 					null,
-					centre.getX(), centre.getY(), centre.getZ(),
+					player.getX(), player.getY(), player.getZ(),
 					SoundEvents.RAID_HORN,
 					SoundSource.NEUTRAL,
-					1.0f,
+					100.0f,
 					1.0f
 			);
 		}
@@ -237,7 +236,7 @@ public class JobFairRaid {
 					player.getX(), player.getY(), player.getZ(),
 					SoundEvents.UI_TOAST_CHALLENGE_COMPLETE,
 					SoundSource.MASTER,
-					1.0f,
+					80.0f,
 					1.0f
 			);
 		}
