@@ -141,6 +141,7 @@ public class JobFairRaid {
 		if (waveIndex >= WAVE_TABLE.length) return;
 
 		Map<EntityType<?>, int[]> waveData = WAVE_TABLE[waveIndex];
+		activeRaiders.clear();
 		totalRaidersThisWave = 0;
 
 		for (Map.Entry<EntityType<?>, int[]> entry : waveData.entrySet()) {
