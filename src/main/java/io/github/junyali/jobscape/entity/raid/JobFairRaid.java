@@ -21,8 +21,8 @@ import java.util.Map;
 
 public class JobFairRaid {
 	private static final int PREP_TICKS = 200;
-	private static final int SPAWN_RADIUS = 128;
-	private static final double PLAYER_TRACK_RADIUS = 192.0;
+	private static final int SPAWN_RADIUS = 64;
+	private static final double PLAYER_TRACK_RADIUS = 128.0;
 
 	@SuppressWarnings("unchecked")
 	private static final Map<EntityType<?>, int[]>[] WAVE_TABLE = new Map[] {
