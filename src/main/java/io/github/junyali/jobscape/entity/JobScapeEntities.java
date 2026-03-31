@@ -1,11 +1,11 @@
 package io.github.junyali.jobscape.entity;
 
 import io.github.junyali.jobscape.JobScape;
+import io.github.junyali.jobscape.entity.custom.InternEntity;
 import io.github.junyali.jobscape.entity.custom.JobApplicationEntity;
 import io.github.junyali.jobscape.entity.custom.JobletEntity;
 import io.github.junyali.jobscape.entity.custom.RecruiterEntity;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.neoforged.bus.api.IEventBus;
@@ -26,6 +26,10 @@ public class JobScapeEntities {
 			ENTITY_TYPES.register("joblet", () -> EntityType.Builder.of(JobletEntity::new, MobCategory.MONSTER)
 					.sized(0.3f, 0.975f).build("joblet"));
 
+	public static final Supplier<EntityType<InternEntity>> INTERN =
+			ENTITY_TYPES.register("intern", () -> EntityType.Builder.of(InternEntity::new, MobCategory.MONSTER)
+					.sized(0.6f, 1.95f).build("intern"));
+
 	public static final Supplier<EntityType<RecruiterEntity>> RECRUITER =
 			ENTITY_TYPES.register("recruiter", () -> EntityType.Builder.of(RecruiterEntity::new, MobCategory.MONSTER)
 					.sized(0.6f, 1.95f).build("recruiter"));
@@ -37,6 +41,7 @@ public class JobScapeEntities {
 	public static void registerAttributes(EntityAttributeCreationEvent event) {
 		event.put(JOB_APPLICATION.get(), JobApplicationEntity.createAttributes().build());
 		event.put(JOBLET.get(), JobletEntity.createAttributes().build());
+		event.put(INTERN.get(), InternEntity.createAttributes().build());
 		event.put(RECRUITER.get(), RecruiterEntity.createAttributes().build());
 	}
 }

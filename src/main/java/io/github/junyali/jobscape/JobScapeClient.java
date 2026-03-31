@@ -35,6 +35,10 @@ public class JobScapeClient {
 				JobletEntityRenderer::new
 		);
 		event.registerEntityRenderer(
+				JobScapeEntities.INTERN.get(),
+				InternEntityRenderer::new
+		);
+		event.registerEntityRenderer(
 				JobScapeEntities.RECRUITER.get(),
 				RecruiterEntityRenderer::new
 		);

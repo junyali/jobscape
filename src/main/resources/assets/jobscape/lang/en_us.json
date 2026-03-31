@@ -1,6 +1,7 @@
 {
   "entity.jobscape.job_application": "Job Application",
   "entity.jobscape.joblet": "Joblet",
+  "entity.jobscape.intern": "Intern",
   "entity.jobscape.recruiter": "Recruiter",
   "item.jobscape.job_application_spawn_egg": "Job Application Spawn Egg",
   "item.jobscape.joblet_spawn_egg": "Joblet Spawn Egg",
