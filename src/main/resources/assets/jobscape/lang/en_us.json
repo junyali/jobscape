@@ -6,6 +6,9 @@
   "entity.jobscape.hr_manager": "HR Manager",
   "item.jobscape.job_application_spawn_egg": "Job Application Spawn Egg",
   "item.jobscape.joblet_spawn_egg": "Joblet Spawn Egg",
+  "item.jobscape.intern_spawn_egg": "Intern Spawn Egg",
+  "item.jobscape.recruiter_spawn_egg": "Recruiter Spawn Egg",
+  "item.jobscape.hr_manager_spawn_egg": "HR Manager Spawn Egg",
   "effect.jobscape.unemployment": "Unemployed",
   "effect.jobscape.recruitment": "Recruited"
 }

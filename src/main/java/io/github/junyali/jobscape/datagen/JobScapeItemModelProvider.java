@@ -15,6 +15,8 @@ public class JobScapeItemModelProvider extends ItemModelProvider {
 	protected void registerModels() {
 		basicItem(JobScapeItems.JOB_APPLICATION_SPAWN_EGG.get());
 		basicItem(JobScapeItems.JOBLET_SPAWN_EGG.get());
+		basicItem(JobScapeItems.INTERN_SPAWN_EGG.get());
 		basicItem(JobScapeItems.RECRUITER_SPAWN_EGG.get());
+		basicItem(JobScapeItems.HR_MANAGER_SPAWN_EGG.get());
 	}
 }

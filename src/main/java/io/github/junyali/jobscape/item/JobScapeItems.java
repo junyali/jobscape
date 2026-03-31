@@ -26,11 +26,27 @@ public class JobScapeItems {
 					properties
 			));
 
+	public static final DeferredItem<DeferredSpawnEggItem> INTERN_SPAWN_EGG = ITEMS.registerItem("intern_spawn_egg",
+			properties -> new DeferredSpawnEggItem(
+					JobScapeEntities.INTERN,
+				0xFFFFFF,
+					0x394666,
+					properties
+			));
+
 	public static final DeferredItem<DeferredSpawnEggItem> RECRUITER_SPAWN_EGG = ITEMS.registerItem("recruiter_spawn_egg",
 			properties -> new DeferredSpawnEggItem(
 					JobScapeEntities.RECRUITER,
 					0x303030,
 					0x394666,
+					properties
+			));
+
+	public static final DeferredItem<DeferredSpawnEggItem> HR_MANAGER_SPAWN_EGG = ITEMS.registerItem("hr_manager_spawn_egg",
+			properties -> new DeferredSpawnEggItem(
+					JobScapeEntities.HR_MANAGER,
+					0x303030,
+					0x970B0B,
 					properties
 			));
 
