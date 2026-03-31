@@ -42,5 +42,9 @@ public class JobScapeClient {
 				JobScapeEntities.RECRUITER.get(),
 				RecruiterEntityRenderer::new
 		);
+		event.registerEntityRenderer(
+				JobScapeEntities.HR_MANAGER.get(),
+				HRManagerEntityRenderer::new
+		);
 	}
 }

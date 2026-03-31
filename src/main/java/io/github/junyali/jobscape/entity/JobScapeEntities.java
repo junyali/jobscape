@@ -1,10 +1,7 @@
 package io.github.junyali.jobscape.entity;
 
 import io.github.junyali.jobscape.JobScape;
-import io.github.junyali.jobscape.entity.custom.InternEntity;
-import io.github.junyali.jobscape.entity.custom.JobApplicationEntity;
-import io.github.junyali.jobscape.entity.custom.JobletEntity;
-import io.github.junyali.jobscape.entity.custom.RecruiterEntity;
+import io.github.junyali.jobscape.entity.custom.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
@@ -34,6 +31,10 @@ public class JobScapeEntities {
 			ENTITY_TYPES.register("recruiter", () -> EntityType.Builder.of(RecruiterEntity::new, MobCategory.MONSTER)
 					.sized(0.6f, 1.95f).build("recruiter"));
 
+	public static final Supplier<EntityType<HRManagerEntity>> HR_MANAGER =
+			ENTITY_TYPES.register("hr_manager", () -> EntityType.Builder.of(HRManagerEntity::new, MobCategory.MONSTER)
+					.sized(0.6f, 1.95f).build("hr_manager"));
+
 	public static void register(IEventBus eventBus) {
 		ENTITY_TYPES.register(eventBus);
 	}
@@ -43,5 +44,6 @@ public class JobScapeEntities {
 		event.put(JOBLET.get(), JobletEntity.createAttributes().build());
 		event.put(INTERN.get(), InternEntity.createAttributes().build());
 		event.put(RECRUITER.get(), RecruiterEntity.createAttributes().build());
+		event.put(HR_MANAGER.get(), HRManagerEntity.createAttributes().build());
 	}
 }
