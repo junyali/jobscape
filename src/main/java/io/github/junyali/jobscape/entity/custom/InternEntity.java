@@ -8,7 +8,13 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
+import net.minecraft.world.entity.ai.goal.RangedCrossbowAttackGoal;
+import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
+import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.monster.Pillager;
+import net.minecraft.world.entity.npc.AbstractVillager;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ProjectileWeaponItem;
@@ -43,6 +49,17 @@ public class InternEntity extends Pillager {
 		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.PAPER));
 		this.setDropChance(EquipmentSlot.MAINHAND, 0.0f);
 		return data;
+	}
+
+	@Override
+	protected void registerGoals() {
+		super.registerGoals();
+
+		this.goalSelector.getAvailableGoals().removeIf(
+				goal -> goal.getGoal() instanceof RangedCrossbowAttackGoal
+		);
+
+		this.goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.0D, false));
 	}
 
 	@Override
