@@ -33,23 +33,32 @@ public class JobFairRaid {
 				JobScapeEntities.JOB_APPLICATION.get(), new int[]{1, 1}
 		),
 		Map.of(
+				JobScapeEntities.INTERN.get(), new int[]{3, 5},
 				JobScapeEntities.RECRUITER.get(), new int[]{4, 5},
 				JobScapeEntities.JOB_APPLICATION.get(), new int[]{1, 2}
 		),
 		Map.of(
+				JobScapeEntities.INTERN.get(), new int[]{4, 6},
 				JobScapeEntities.RECRUITER.get(), new int[]{4, 6},
+				JobScapeEntities.HR_MANAGER.get(), new int[]{1, 1},
 				JobScapeEntities.JOB_APPLICATION.get(), new int[]{2, 3}
 		),
 		Map.of(
+				JobScapeEntities.INTERN.get(), new int[]{5, 7},
 				JobScapeEntities.RECRUITER.get(), new int[]{6, 9},
+				JobScapeEntities.HR_MANAGER.get(), new int[]{1, 2},
 				JobScapeEntities.JOB_APPLICATION.get(), new int[]{3, 4}
 		),
 		Map.of(
+				JobScapeEntities.INTERN.get(), new int[]{6, 8},
 				JobScapeEntities.RECRUITER.get(), new int[]{8, 10},
+				JobScapeEntities.HR_MANAGER.get(), new int[]{2, 3},
 				JobScapeEntities.JOB_APPLICATION.get(), new int[]{4, 5}
 		),
 		Map.of(
+				JobScapeEntities.INTERN.get(), new int[]{8, 10},
 				JobScapeEntities.RECRUITER.get(), new int[]{10, 12},
+				JobScapeEntities.HR_MANAGER.get(), new int[]{3, 4},
 				JobScapeEntities.JOB_APPLICATION.get(), new int[]{5, 6}
 		)
 	};
