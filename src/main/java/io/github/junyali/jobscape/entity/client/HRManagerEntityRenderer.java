@@ -1,7 +1,6 @@
 package io.github.junyali.jobscape.entity.client;
 
 import io.github.junyali.jobscape.JobScape;
-import io.github.junyali.jobscape.entity.custom.HRManagerEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.EvokerRenderer;
 import net.minecraft.resources.ResourceLocation;

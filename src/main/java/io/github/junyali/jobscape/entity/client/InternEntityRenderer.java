@@ -1,7 +1,6 @@
 package io.github.junyali.jobscape.entity.client;
 
 import io.github.junyali.jobscape.JobScape;
-import io.github.junyali.jobscape.entity.custom.InternEntity;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.PillagerRenderer;
 import net.minecraft.resources.ResourceLocation;
