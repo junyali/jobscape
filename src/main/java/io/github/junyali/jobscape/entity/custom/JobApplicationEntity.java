@@ -1,9 +1,12 @@
 package io.github.junyali.jobscape.entity.custom;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
@@ -15,6 +18,7 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -29,6 +33,20 @@ public class JobApplicationEntity extends Monster {
 				.add(Attributes.MOVEMENT_SPEED, 0.25)
 				.add(Attributes.ATTACK_DAMAGE, 9999999.0)
 				.add(Attributes.FOLLOW_RANGE, 64.0);
+	}
+
+	public static boolean checkJobApplicationSpawnRules(
+			EntityType<? extends Monster> entityType,
+			ServerLevelAccessor level,
+			MobSpawnType spawnType,
+			BlockPos pos,
+			RandomSource random) {
+
+		if (spawnType != MobSpawnType.NATURAL) {
+			return true;
+		}
+
+		return Monster.checkMonsterSpawnRules(entityType, level, spawnType, pos, random);
 	}
 
 	@Override

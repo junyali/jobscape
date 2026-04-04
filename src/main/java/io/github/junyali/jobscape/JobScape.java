@@ -22,6 +22,7 @@ public class JobScape {
 		JobScapeEffects.register(modEventBus);
 
 		modEventBus.addListener(JobScapeEntities::registerAttributes);
+		modEventBus.addListener(JobScapeEntities::registerSpawnPlacements);
 		modEventBus.addListener(this::addCreative);
 	}
 
