@@ -12,6 +12,7 @@ import net.minecraft.world.entity.monster.Vindicator;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -27,6 +28,15 @@ public class RecruiterEntity extends Vindicator {
 				.add(Attributes.MAX_HEALTH, 30.0)
 				.add(Attributes.MOVEMENT_SPEED, 0.35)
 				.add(Attributes.ATTACK_DAMAGE, 8.0);
+	}
+
+	@Override
+	public boolean checkSpawnRules(@NotNull LevelAccessor level, @NotNull MobSpawnType spawnType) {
+		if (spawnType == MobSpawnType.SPAWNER) {
+			return true;
+		}
+
+		return super.checkSpawnRules(level, spawnType);
 	}
 
 	@Override

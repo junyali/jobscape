@@ -13,6 +13,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.monster.Evoker;
 import net.minecraft.world.entity.monster.SpellcasterIllager;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.neoforged.neoforge.event.EventHooks;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -27,6 +28,15 @@ public class HRManagerEntity extends Evoker {
 		return Evoker.createAttributes()
 				.add(Attributes.MAX_HEALTH, 36.0)
 				.add(Attributes.MOVEMENT_SPEED, 0.32);
+	}
+
+	@Override
+	public boolean checkSpawnRules(@NotNull LevelAccessor level, @NotNull MobSpawnType spawnType) {
+		if (spawnType == MobSpawnType.SPAWNER) {
+			return true;
+		}
+
+		return super.checkSpawnRules(level, spawnType);
 	}
 
 	@Override

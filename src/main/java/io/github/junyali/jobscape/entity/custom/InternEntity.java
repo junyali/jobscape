@@ -2,10 +2,7 @@ package io.github.junyali.jobscape.entity.custom;
 
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.DifficultyInstance;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.MobSpawnType;
-import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
@@ -15,6 +12,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.ProjectileWeaponItem;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.ServerLevelAccessor;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -30,6 +28,15 @@ public class InternEntity extends Pillager {
 				.add(Attributes.MAX_HEALTH, 16.0)
 				.add(Attributes.MOVEMENT_SPEED, 0.45)
 				.add(Attributes.ATTACK_DAMAGE, 3.0);
+	}
+
+	@Override
+	public boolean checkSpawnRules(@NotNull LevelAccessor level, @NotNull MobSpawnType spawnType) {
+		if (spawnType == MobSpawnType.SPAWNER) {
+			return true;
+		}
+
+		return super.checkSpawnRules(level, spawnType);
 	}
 
 	@Override
