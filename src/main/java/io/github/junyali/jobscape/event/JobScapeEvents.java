@@ -175,7 +175,7 @@ public class JobScapeEvents {
 				Items.COCOA_BEANS,
 				JobScapePotions.COFFEE_VARIANTS.getFirst()
 		);
-		for (int i = 1; i < JobScapePotions.COFFEE_VARIANTS.size() - 1; i++) {
+		for (int i = 0; i < JobScapePotions.COFFEE_VARIANTS.size() - 1; i++) {
 			builder.addMix(
 					JobScapePotions.COFFEE_VARIANTS.get(i),
 					Items.SUGAR,
