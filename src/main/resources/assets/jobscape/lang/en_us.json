@@ -10,5 +10,6 @@
   "item.jobscape.recruiter_spawn_egg": "Recruiter Spawn Egg",
   "item.jobscape.hr_manager_spawn_egg": "HR Manager Spawn Egg",
   "effect.jobscape.unemployment": "Unemployed",
-  "effect.jobscape.recruitment": "Recruited"
+  "effect.jobscape.recruitment": "Recruited",
+  "effect.jobscape.caffeinated": "Caffeinated"
 }

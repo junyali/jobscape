@@ -1,6 +1,7 @@
 package io.github.junyali.jobscape.effect;
 
 import io.github.junyali.jobscape.JobScape;
+import io.github.junyali.jobscape.effect.custom.CaffeinatedEffect;
 import io.github.junyali.jobscape.effect.custom.RecruitmentEffect;
 import io.github.junyali.jobscape.effect.custom.UnemploymentEffect;
 import net.minecraft.core.Holder;
@@ -25,6 +26,13 @@ public class JobScapeEffects {
 			() -> new RecruitmentEffect(
 					MobEffectCategory.HARMFUL,
 					0xD0D0D0
+			)
+	);
+
+	public static final Holder<MobEffect> CAFFEINATED_EFFECT = MOB_EFFECTS.register("caffeinated",
+			() -> new CaffeinatedEffect(
+					MobEffectCategory.BENEFICIAL,
+					0xFDFF76
 			)
 	);
 
