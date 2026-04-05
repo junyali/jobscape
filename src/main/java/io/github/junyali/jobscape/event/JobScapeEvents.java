@@ -139,7 +139,7 @@ public class JobScapeEvents {
 
 		player.addEffect(new MobEffectInstance(
 				JobScapeEffects.EXHAUSTION_EFFECT,
-				Integer.MAX_VALUE / 2,
+				MobEffectInstance.INFINITE_DURATION,
 				exhaustionAmplifier,
 				false,
 				true,
