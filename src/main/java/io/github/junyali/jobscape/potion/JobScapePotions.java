@@ -18,12 +18,8 @@ public class JobScapePotions {
 
 	public static final List<Holder<Potion>> COFFEE_VARIANTS = new ArrayList<>();
 
-	public static final Holder<Potion> COFFEE = POTIONS.register("coffee",
-			() -> new Potion(new MobEffectInstance(JobScapeEffects.CAFFEINATED_EFFECT, 12000, 0)));
-
 	static {
-		COFFEE_VARIANTS.add(COFFEE);
-		for (int i = 1; i <= 5; i++) {
+		for (int i = 0; i <= 4; i++) {
 			final int level = i;
 			int duration = 12000 + (level * 2400);
 			Holder<Potion> variant = POTIONS.register("coffee_" + level,
