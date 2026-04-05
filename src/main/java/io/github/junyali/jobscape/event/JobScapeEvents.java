@@ -5,13 +5,18 @@ import io.github.junyali.jobscape.effect.JobScapeEffects;
 import io.github.junyali.jobscape.entity.custom.RecruiterEntity;
 import io.github.junyali.jobscape.entity.raid.JobFairRaid;
 import io.github.junyali.jobscape.entity.raid.JobScapeRaids;
+import io.github.junyali.jobscape.potion.JobScapePotions;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.alchemy.PotionBrewing;
+import net.minecraft.world.item.alchemy.Potions;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.event.brewing.RegisterBrewingRecipesEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
@@ -158,5 +163,12 @@ public class JobScapeEvents {
 	@SubscribeEvent
 	public static void onServerTick(ServerTickEvent.Post event) {
 		JobScapeRaids.tick();
+	}
+
+	@SubscribeEvent
+	public static void onBrewingRecipeRegister(RegisterBrewingRecipesEvent event) {
+		PotionBrewing.Builder builder = event.getBuilder();
+
+		builder.addMix(Potions.WATER, Items.COCOA_BEANS, JobScapePotions.COFFEE_POTION);
 	}
 }
