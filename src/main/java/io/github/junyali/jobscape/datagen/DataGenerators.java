@@ -25,6 +25,7 @@ public class DataGenerators {
 
 		// CLIENT
 		generator.addProvider(event.includeClient(), new JobScapeItemModelProvider(packOutput, existingFileHelper));
+		generator.addProvider(event.includeClient(), new JobScapeLanguageProvider(packOutput, "en_us"));
 
 		// SERVER
 		generator.addProvider(event.includeServer(), blockTagsProvider);
