@@ -5,6 +5,8 @@ import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.LanguageProvider;
 
 public class JobScapeLanguageProvider extends LanguageProvider {
+	private static final String[] NUMERALS = {"", "I", "II", "III", "IV", "V"};
+
 	public JobScapeLanguageProvider(PackOutput output, String locale) {
 		super(output, JobScape.MODID, locale);
 	}
@@ -19,10 +21,17 @@ public class JobScapeLanguageProvider extends LanguageProvider {
 		add("entity.jobscape.hr_manager", "HR Manager");
 
 		// Items
-		add("item.minecraft.potion.effect.coffee_potion", "Coffee");
-		add("item.minecraft.splash_potion.effect.coffee_potion", "Instant Coffee");
-		add("item.minecraft.lingering_potion.effect.coffee_potion", "Lingering Coffee");
-		add("item.minecraft.tipped_arrow.effect.coffee_potion", "Arrow of Caffeine");
+		add("item.minecraft.potion.effect.coffee", "Coffee");
+		add("item.minecraft.splash_potion.effect.coffee", "Instant Coffee");
+		add("item.minecraft.lingering_potion.effect.coffee", "Lingering Coffee");
+		add("item.minecraft.tipped_arrow.effect.coffee", "Arrow of Caffeine");
+		for (int i = 1; i <= 5; i++) {
+			String numeral = NUMERALS[i];
+			add("item.minecraft.potion.effect.coffee_" + i, "Coffee Type " + numeral);
+			add("item.minecraft.splash_potion.effect.coffee_" + i, "Instant Coffee Type " + numeral);
+			add("item.minecraft.lingering_potion.effect.coffee_" + i, "Lingering Coffee Type " + numeral);
+			add("item.minecraft.tipped_arrow.effect.coffee_" + i, "Arrow of Type " + numeral + " Caffeine");
+		}
 		add("item.jobscape.job_application_spawn_egg", "Job Application Spawn Egg");
 		add("item.jobscape.joblet_spawn_egg", "Joblet Spawn Egg");
 		add("item.jobscape.intern_spawn_egg", "Intern Spawn Egg");

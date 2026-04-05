@@ -12,6 +12,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.alchemy.PotionBrewing;
 import net.minecraft.world.item.alchemy.Potions;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -169,6 +170,17 @@ public class JobScapeEvents {
 	public static void onBrewingRecipeRegister(RegisterBrewingRecipesEvent event) {
 		PotionBrewing.Builder builder = event.getBuilder();
 
-		builder.addMix(Potions.WATER, Items.COCOA_BEANS, JobScapePotions.COFFEE_POTION);
+		builder.addMix(
+				Potions.WATER,
+				Items.COCOA_BEANS,
+				JobScapePotions.COFFEE
+		);
+		for (int i = 0; i < JobScapePotions.COFFEE_VARIANTS.size() - 1; i++) {
+			builder.addMix(
+					JobScapePotions.COFFEE_VARIANTS.get(i),
+					Items.SUGAR,
+					JobScapePotions.COFFEE_VARIANTS.get(i + 1)
+			);
+		}
 	}
 }
