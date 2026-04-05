@@ -14,6 +14,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.living.MobEffectEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerWakeUpEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -100,6 +101,8 @@ public class JobScapeEvents {
 			Player player = (Player) event.getEntity();
 			// start raid
 			startJobFairRaid(player, event.getEffectInstance());
+		} else if (isCaffeinatedEffectExpiredOnPlayer(event)) {
+			Player player = (Player) event.getEntity();
 		}
 	}
 
@@ -111,12 +114,43 @@ public class JobScapeEvents {
 		return effectInstance != null && effectInstance.getEffect().is(JobScapeEffects.RECRUITMENT_EFFECT);
 	}
 
+	private static boolean isCaffeinatedEffectExpiredOnPlayer(MobEffectEvent.Expired event) {
+		if (!(event.getEntity() instanceof Player)) return false;
+		if (event.getEntity().level().isClientSide()) return false;
+
+		MobEffectInstance effectInstance = event.getEffectInstance();
+		return effectInstance != null && effectInstance.getEffect().is(JobScapeEffects.CAFFEINATED_EFFECT);
+	}
+
 	private static void startJobFairRaid(Player player, MobEffectInstance effectInstance) {
 		ServerLevel serverLevel = (ServerLevel) player.level();
 		BlockPos pos = player.blockPosition();
 		if (JobScapeRaids.isRaidActiveNear(serverLevel, pos)) return;
 		int amplifier = effectInstance.getAmplifier();
 		JobFairRaid.start(serverLevel, pos, amplifier);
+	}
+
+	private static void applyExhaustionEffect(Player player, MobEffectInstance effectInstance) {
+		int caffeinatedAmplifier = effectInstance.getAmplifier();
+		int exhaustionAmplifier = (int)(Math.log(caffeinatedAmplifier + 2) / Math.log(2)) - 1;
+		exhaustionAmplifier = Math.max(0, exhaustionAmplifier);
+
+		player.addEffect(new MobEffectInstance(
+				JobScapeEffects.EXHAUSTION_EFFECT,
+				Integer.MAX_VALUE / 2,
+				exhaustionAmplifier,
+				false,
+				true,
+				true
+		));
+	}
+
+	@SubscribeEvent
+	public static void onPlayerWakeUp(PlayerWakeUpEvent event) {
+		Player player = event.getEntity();
+		if (!player.level().isClientSide() && !event.wakeImmediately()) {
+			player.removeEffect(JobScapeEffects.EXHAUSTION_EFFECT);
+		}
 	}
 
 	@SubscribeEvent
