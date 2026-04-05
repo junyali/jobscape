@@ -20,13 +20,13 @@ public class CaffeinatedEffect extends MobEffect {
 		this.addAttributeModifier(
 				Attributes.MOVEMENT_SPEED,
 				SPEED_ID,
-				0.10,
+				0.25,
 				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
 		);
 		this.addAttributeModifier(
-				Attributes.ATTACK_SPEED,
+				Attributes.BLOCK_BREAK_SPEED,
 				HASTE_ID,
-				0.10,
+				0.50,
 				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
 		);
 	}

@@ -14,12 +14,20 @@ import org.jetbrains.annotations.NotNull;
 public class ExhaustionEffect extends MobEffect {
 	private static final ResourceLocation SLOWNESS_ID =
 			ResourceLocation.fromNamespaceAndPath(JobScape.MODID, "exhaustion_slowness");
+	private static final ResourceLocation MINING_FATIGUE_ID =
+			ResourceLocation.fromNamespaceAndPath(JobScape.MODID, "exhaustion_mining_fatigue");
 
 	public ExhaustionEffect(MobEffectCategory category, int colour) {
 		super(category, colour);
 		this.addAttributeModifier(
 				Attributes.MOVEMENT_SPEED,
 				SLOWNESS_ID,
+				-0.15,
+				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
+		);
+		this.addAttributeModifier(
+				Attributes.BLOCK_BREAK_SPEED,
+				MINING_FATIGUE_ID,
 				-0.10,
 				AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
 		);
