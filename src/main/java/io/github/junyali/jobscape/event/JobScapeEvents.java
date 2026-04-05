@@ -103,6 +103,8 @@ public class JobScapeEvents {
 			startJobFairRaid(player, event.getEffectInstance());
 		} else if (isCaffeinatedEffectExpiredOnPlayer(event)) {
 			Player player = (Player) event.getEntity();
+			assert event.getEffectInstance() != null;
+			applyExhaustionEffect(player, event.getEffectInstance());
 		}
 	}
 
