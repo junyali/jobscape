@@ -35,20 +35,11 @@ public class ExhaustionEffect extends MobEffect {
 
 	@Override
 	public boolean applyEffectTick(@NotNull LivingEntity entity, int amplifier) {
-		if (!entity.hasEffect(MobEffects.DIG_SLOWDOWN)) {
-			entity.addEffect(new MobEffectInstance(
-					MobEffects.DIG_SLOWDOWN,
-					80,
-					amplifier,
-					true,
-					false
-			));
-		}
 		return true;
 	}
 
 	@Override
 	public boolean shouldApplyEffectTickThisTick(int tickCount, int amplifier) {
-		return tickCount % 60 == 0;
+		return false;
 	}
 }
