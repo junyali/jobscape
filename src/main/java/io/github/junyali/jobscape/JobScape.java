@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import io.github.junyali.jobscape.effect.JobScapeEffects;
 import io.github.junyali.jobscape.entity.JobScapeEntities;
 import io.github.junyali.jobscape.item.JobScapeItems;
+import io.github.junyali.jobscape.potion.JobScapePotions;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -20,6 +21,7 @@ public class JobScape {
 		JobScapeItems.register(modEventBus);
 		JobScapeEntities.register(modEventBus);
 		JobScapeEffects.register(modEventBus);
+		JobScapePotions.register(modEventBus);
 
 		modEventBus.addListener(JobScapeEntities::registerAttributes);
 		modEventBus.addListener(this::addCreative);
