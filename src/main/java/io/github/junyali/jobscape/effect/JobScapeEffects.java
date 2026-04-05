@@ -36,6 +36,13 @@ public class JobScapeEffects {
 			)
 	);
 
+	public static final Holder<MobEffect> EXHAUSTION_EFFECT = MOB_EFFECTS.register("exhaustion",
+			() -> new CaffeinatedEffect(
+					MobEffectCategory.HARMFUL,
+					0x764857
+			)
+	);
+
 	public static void register(IEventBus eventBus) {
 		MOB_EFFECTS.register(eventBus);
 	}
