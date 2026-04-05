@@ -30,5 +30,6 @@ public class DataGenerators {
 		// SERVER
 		generator.addProvider(event.includeServer(), blockTagsProvider);
 		generator.addProvider(event.includeServer(), new JobScapeItemTagProvider(packOutput, lookupProvider, blockTagsProvider.contentsGetter(), existingFileHelper));
+		generator.addProvider(event.includeServer(), new JobScapeLootTableProvider(packOutput, lookupProvider));
 	}
 }
