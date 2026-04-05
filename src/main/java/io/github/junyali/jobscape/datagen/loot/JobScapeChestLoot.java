@@ -26,6 +26,11 @@ public class JobScapeChestLoot implements LootTableSubProvider {
 		this.lookupProvider = lookupProvider;
 	}
 
+	public static final ResourceKey<LootTable> OFFICE_SMALL_CHEST = ResourceKey.create(
+			Registries.LOOT_TABLE,
+			ResourceLocation.fromNamespaceAndPath(JobScape.MODID, "chests/office_small")
+	);
+
 	public static final ResourceKey<LootTable> OFFICE_COMMON_CHEST = ResourceKey.create(
 			Registries.LOOT_TABLE,
 			ResourceLocation.fromNamespaceAndPath(JobScape.MODID, "chests/office_common")
@@ -33,6 +38,28 @@ public class JobScapeChestLoot implements LootTableSubProvider {
 
 	@Override
 	public void generate(BiConsumer<ResourceKey<LootTable>, LootTable.Builder> output) {
+		output.accept(OFFICE_SMALL_CHEST, LootTable.lootTable()
+				.withPool(LootPool.lootPool()
+						.setRolls(UniformGenerator.between(1, 3))
+						.add(LootItem.lootTableItem(Items.PAPER).setWeight(30).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 5))))
+						.add(LootItem.lootTableItem(Items.BOOK).setWeight(20).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2))))
+						.add(LootItem.lootTableItem(Items.BREAD).setWeight(25))
+						.add(LootItem.lootTableItem(Items.COAL).setWeight(15).apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3))))
+						.add(LootItem.lootTableItem(Items.IRON_INGOT).setWeight(10))
+				)
+				.withPool(LootPool.lootPool()
+						.setRolls(ConstantValue.exactly(1))
+						.add(LootItem.lootTableItem(Items.POTION)
+								.apply(SetPotionFunction.setPotion(Potions.WATER))
+								.setWeight(70)
+						)
+						.add(LootItem.lootTableItem(Items.POTION)
+								.apply(SetPotionFunction.setPotion(JobScapePotions.COFFEE_VARIANTS.get(1)))
+								.setWeight(30)
+						)
+				)
+		);
+
 		output.accept(OFFICE_COMMON_CHEST, LootTable.lootTable()
 				.withPool(LootPool.lootPool()
 						.setRolls(UniformGenerator.between(2, 5))
@@ -49,14 +76,17 @@ public class JobScapeChestLoot implements LootTableSubProvider {
 						.setRolls(UniformGenerator.between(1, 2))
 						.add(LootItem.lootTableItem(Items.POTION)
 								.apply(SetPotionFunction.setPotion(Potions.WATER))
-								.setWeight(40))
+								.setWeight(40)
+						)
 						.add(LootItem.lootTableItem(Items.POTION)
 								.apply(SetPotionFunction.setPotion(JobScapePotions.COFFEE_VARIANTS.getFirst()))
-								.setWeight(50))
+								.setWeight(50)
+						)
 						.add(LootItem.lootTableItem(Items.POTION)
 								.apply(SetPotionFunction.setPotion(JobScapePotions.COFFEE_VARIANTS.get(1)))
 								.apply(SetItemCountFunction.setCount(ConstantValue.exactly(1)))
-								.setWeight(10))
+								.setWeight(10)
+						)
 				)
 		);
 	}
