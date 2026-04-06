@@ -37,7 +37,6 @@ public class JobScapeChestLoot implements LootTableSubProvider {
 			ResourceLocation.fromNamespaceAndPath(JobScape.MODID, "chests/office_common")
 	);
 
-
 	public static final ResourceKey<LootTable> OFFICE_RARE_CHEST = ResourceKey.create(
 			Registries.LOOT_TABLE,
 			ResourceLocation.fromNamespaceAndPath(JobScape.MODID, "chests/office_rare")
