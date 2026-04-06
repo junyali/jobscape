@@ -25,8 +25,8 @@ public class JobScapeStructureSetProvider {
 		context.register(OFFICE_BUILDINGS, new StructureSet(
 				structureHolderGetter.getOrThrow(JobScapeStructureProvider.OFFICE_BUILDING),
 				new RandomSpreadStructurePlacement(
-						24,
-						8,
+						40,
+						16,
 						RandomSpreadType.LINEAR,
 						12345
 				)
