@@ -43,6 +43,12 @@ public class JobScapeStructurePoolProvider {
 										JobScape.MODID + ":office_small"
 								),
 								3
+						),
+						Pair.of(
+								StructurePoolElement.single(
+										JobScape.MODID + ":office_medium"
+								),
+								2
 						)
 				),
 				StructureTemplatePool.Projection.RIGID
