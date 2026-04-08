@@ -2,6 +2,8 @@ package io.github.junyali.jobscape.event;
 
 import io.github.junyali.jobscape.JobScape;
 import io.github.junyali.jobscape.effect.JobScapeEffects;
+import io.github.junyali.jobscape.entity.custom.HRManagerEntity;
+import io.github.junyali.jobscape.entity.custom.InternEntity;
 import io.github.junyali.jobscape.entity.custom.RecruiterEntity;
 import io.github.junyali.jobscape.entity.raid.JobFairRaid;
 import io.github.junyali.jobscape.entity.raid.JobScapeRaids;
@@ -28,7 +30,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 public class JobScapeEvents {
 	@SubscribeEvent
 	public static void onLivingDeath(LivingDeathEvent event) {
-		if (isPatrolLeaderRecruiterKilledByPlayer(event)) {
+		if (isPatrolLeaderJobScapeIllagerKilledByPlayer(event)) {
 			Player player = (Player) event.getSource().getEntity();
 			if (player != null) {
 				applyUnemploymentEffect(player);
@@ -36,10 +38,12 @@ public class JobScapeEvents {
 		}
 	}
 
-	private static boolean isPatrolLeaderRecruiterKilledByPlayer(LivingDeathEvent event) {
-		return event.getSource().getEntity() instanceof Player
-				&& event.getEntity() instanceof RecruiterEntity recruiter
-				&& recruiter.isPatrolLeader();
+	private static boolean isPatrolLeaderJobScapeIllagerKilledByPlayer(LivingDeathEvent event) {
+		if (!(event.getSource().getEntity() instanceof Player)) return false;
+
+		return event.getEntity() instanceof RecruiterEntity recruiter && recruiter.isPatrolLeader()
+				|| event.getEntity() instanceof InternEntity intern && intern.isPatrolLeader()
+				|| event.getEntity() instanceof HRManagerEntity hrManager && hrManager.isPatrolLeader();
 	}
 
 	private static void applyUnemploymentEffect(Player player) {
