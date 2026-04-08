@@ -7,7 +7,6 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.Pools;
-import net.minecraft.data.worldgen.ProcessorLists;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
@@ -49,6 +48,12 @@ public class JobScapeStructurePoolProvider {
 										JobScape.MODID + ":office_medium"
 								),
 								2
+						),
+						Pair.of(
+								StructurePoolElement.single(
+										JobScape.MODID + ":office_large"
+								),
+								1
 						)
 				),
 				StructureTemplatePool.Projection.RIGID
