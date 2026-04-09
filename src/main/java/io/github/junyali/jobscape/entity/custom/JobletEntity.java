@@ -28,9 +28,9 @@ public class JobletEntity extends Monster {
 
 	public static AttributeSupplier.Builder createAttributes() {
 		return Monster.createMonsterAttributes()
-				.add(Attributes.MAX_HEALTH, 32.0)
+				.add(Attributes.MAX_HEALTH, 8.0)
 				.add(Attributes.MOVEMENT_SPEED, 0.5)
-				.add(Attributes.ATTACK_DAMAGE, 9999999.0)
+				.add(Attributes.ATTACK_DAMAGE, 20.0)
 				.add(Attributes.FOLLOW_RANGE, 64.0);
 	}
 

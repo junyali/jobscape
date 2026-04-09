@@ -27,7 +27,7 @@ public class InternEntity extends Pillager {
 		return Pillager.createAttributes()
 				.add(Attributes.MAX_HEALTH, 16.0)
 				.add(Attributes.MOVEMENT_SPEED, 0.45)
-				.add(Attributes.ATTACK_DAMAGE, 3.0);
+				.add(Attributes.ATTACK_DAMAGE, 4.0);
 	}
 
 	@Override
