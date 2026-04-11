@@ -14,7 +14,7 @@ JobScape is a joke mod that brings the horrors of the modern job market into Min
   - *HR Manager* - A scary foe that summons joblets
   - *Job Fair Raid* - Multi-wave event featuring all the corporate entities. Summoned by entering a village with the Unemployment effect
 - **Status Effects** - for a taste of the average joe!
-  - *Unemployment* - Gained by killing a special job mob
+  - *Unemployment* - Gained by killing a special job mob with a designated banner on its head
   - *Recruitment* - Gained by entering a village with the unemployment effect. Starts a 30 second timer and starts a job fair raid once ended
   - *Caffeinated* - Gives you healthy player boosts to keep you going through the day!
   - *Exhaustion* - The consequence of trying to unlock the 25th hour of the day
