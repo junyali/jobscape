@@ -2,6 +2,8 @@
 
 JobScape is a joke mod that brings the horrors of the modern job market into Minecraft! O.o
 
+<a href="https://modrinth.com/mod/jobscape"><img alt="modrinth" height="28" src="https://cdn.jsdelivr.net/npm/@intergrav/devins-badges@2/assets/compact/available/modrinth_vector.svg"></a>
+
 ![](./banner.png)
 
 ## Features
